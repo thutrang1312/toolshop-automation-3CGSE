@@ -1,28 +1,29 @@
-
-"""Sprint 2 - Network route testing with Playwright.
-
-Run: pytest tests/ui/test_network.py -v
-"""
+"""UI - network route interception and API response mocking (spec 3.6)."""
 import json
 import re
 
 import pytest
 from playwright.sync_api import expect
 
-from pages.home_page import HomePage
+from pages.home_page import PRODUCT_LIST, HomePage
+
+pytestmark = [pytest.mark.ui, pytest.mark.regression]
+
+EMPTY_PAGE = {
+    "current_page": 1,
+    "data": [],
+    "from": None,
+    "last_page": 1,
+    "per_page": 9,
+    "to": None,
+    "total": 0,
+}
 
 
-PRODUCT_LIST = re.compile(r"/products(\?.*)?$")
-EMPTY_PAGE = {"current_page": 1, "data": [], "from": None, "last_page": 1,
-              "per_page": 9, "to": None, "total": 0}
-
-
-# ---------------------------------------------------------------- B2.7
-@pytest.mark.ui
 def test_home_without_images_still_lists_products(page):
-    """Goal: the page works without images.
-    Precondition: none.
-    Expected: product names visible and at least one image request aborted."""
+    """Goal: page renders product list even when image assets are blocked.
+    Precondition: image requests aborted via page.route.
+    Expected: product names are visible and at least one image request was blocked."""
     blocked = []
 
     def block(route):
@@ -35,14 +36,24 @@ def test_home_without_images_still_lists_products(page):
     assert blocked, "no image request was blocked"
 
 
-# ---------------------------------------------------------------- B2.8
-@pytest.mark.ui
 def test_home_with_empty_product_list_shows_no_results(page):
-    """Goal: empty state of the grid.
-    Precondition: list API mocked with EMPTY_PAGE.
+    """Goal: UI handles an empty product list response gracefully.
+    Precondition: PRODUCT_LIST API mocked with EMPTY_PAGE.
     Expected: 'There are no products found.' and 0 product cards."""
-    page.route(PRODUCT_LIST, lambda route: route.fulfill(
-        status=200, content_type="application/json", body=json.dumps(EMPTY_PAGE)))
+    page.route(
+        PRODUCT_LIST,
+        lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(EMPTY_PAGE)),
+    )
     home = HomePage(page).open()
     expect(home.no_results).to_have_text("There are no products found.")
+    expect(home.product_names).to_have_count(0)
+
+
+def test_home_when_product_api_fails_page_stays_usable(page):
+    """Goal: UI remains resilient when product list API returns HTTP 500.
+    Precondition: PRODUCT_LIST API mocked with status 500.
+    Expected: 0 product cards and search box remains editable."""
+    page.route(PRODUCT_LIST, lambda route: route.fulfill(status=500, body="{}"))
+    home = HomePage(page).open()
+    expect(home.search_box).to_be_editable()
     expect(home.product_names).to_have_count(0)

@@ -14,15 +14,17 @@ KEYWORDS = json.loads((Path(__file__).parents[2] / "data" / "search_keywords.jso
 @pytest.mark.smoke
 
 def test_register_empty_body_returns_422_with_field_errors(api):
-    """Goal: server-side validation. Precondition: none.
+    """Goal: server-side validation. 
+    Precondition: none.
     Expected: 422 and error lists for 'email' and 'password'."""
     response = api.post("/users/register", data={})
     assert response.status == 422, response.text()
     errors = response.json()
     assert "email" in errors and "password" in errors, errors
 
-def test_b2_5b_register_response_does_not_expose_password(api):
-    """Goal: no secrets in responses. Precondition: none.
+def test_register_response_does_not_expose_password(api):
+    """Goal: no secrets in responses. 
+    Precondition: none.
     Expected: 201 and no 'password' key in the JSON body."""
     response = register_user(api, new_email(), strong_password())
     assert response.status == 201, response.text()

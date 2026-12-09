@@ -17,7 +17,9 @@ KEYWORDS = json.loads((Path(__file__).parents[2] / "data" / "search_keywords.jso
 @pytest.mark.smoke
 @pytest.mark.api
 def test_status_returns_toolshop(api):
-    """Goal: API is alive. Precondition: none. Expected: 200 and app_name Toolshop."""
+    """Goal: API is alive. 
+    Precondition: none. 
+    Expected: 200 and app_name Toolshop."""
     response = api.get("/status")
     assert response.status == 200, response.text()
     assert response.json()["app_name"] == "Toolshop"

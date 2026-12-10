@@ -57,25 +57,27 @@ pytest -m smoke
 
 ### Chạy kiểm thử hồi quy trên môi trường BUGGY (3 biến môi trường)
 
-- **Windows (PowerShell):**
+### Chạy kiểm thử hồi quy trên môi trường BUGGY
+
+**Windows (PowerShell)**
 
 ```powershell
-$env:BASE_URL="[https://with-bugs.practicesoftwaretesting.com](https://with-bugs.practicesoftwaretesting.com)"
-$env:API_URL="[https://api-with-bugs.practicesoftwaretesting.com](https://api-with-bugs.practicesoftwaretesting.com)"
-$env:ROUTE_PREFIX="/#"
+$env:BASE_URL = "https://with-bugs.practicesoftwaretesting.com"
+$env:API_URL = "https://api-with-bugs.practicesoftwaretesting.com"
+$env:ROUTE_PREFIX = "/#"
 
 pytest -n 4 --tracing retain-on-failure --screenshot only-on-failure --html=report-buggy.html --self-contained-html
-
 ```
 
-- **macOS / Linux:**
+**macOS / Linux**
 
 ```bash
-export BASE_URL=[https://with-bugs.practicesoftwaretesting.com](https://with-bugs.practicesoftwaretesting.com)
-export API_URL=[https://api-with-bugs.practicesoftwaretesting.com](https://api-with-bugs.practicesoftwaretesting.com)
-export ROUTE_PREFIX=/#
+export BASE_URL="https://with-bugs.practicesoftwaretesting.com"
+export API_URL="https://api-with-bugs.practicesoftwaretesting.com"
+export ROUTE_PREFIX="/#"
 
 pytest -n 4 --tracing retain-on-failure --screenshot only-on-failure --html=report-buggy.html --self-contained-html
+```
 
 ```
 
@@ -160,3 +162,4 @@ Badge CI ở đầu README dẫn đến kết quả chạy GitHub Actions.
 ## 6. Sử dụng AI
 
 Nhóm không dùng AI.
+```

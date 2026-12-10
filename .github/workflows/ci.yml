@@ -15,7 +15,7 @@ env:
 jobs:
   test:
     name: test (${{ matrix.browser }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false            # one browser failing must not cancel the other two
       matrix:

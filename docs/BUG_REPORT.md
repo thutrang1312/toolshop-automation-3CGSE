@@ -12,7 +12,7 @@ Run: `https://with-bugs.practicesoftwaretesting.com`, `https://api-with-bugs.pra
 | BUG-004 | Authentication / Login | Empty login form does not show required email validation error | Medium | `tests/ui/test_auth.py::test_login_empty_form_shows_required_errors` |
 | BUG-005 | Header Navigation | Misspelled navigation label "Contakt" instead of "Contact" | Low | `tests/ui/test_navigation.py::test_header_labels_are_spelled_correctly` |
 | BUG-006 | Products Search API | Search API `/products/search?q=wrench` returns items without "wrench" in name | Medium | `tests/api/test_products_api.py::test_products_search_returns_only_matching_names[wrench]` |
-| BUG-007 | User Registration API | Registration API response exposes `password` field | High | `tests/api/test_users_api.py::test_b2_5b_register_response_does_not_expose_password` |
+| BUG-007 | User Registration API | Registration API response exposes `password` field | High | `tests/api/test_users_api.py::test_register_response_does_not_expose_password` |
 
 ---
 
